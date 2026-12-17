@@ -3,10 +3,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Signup from "./pages/Signup";
 import Login from "./pages/Login";
 import Decode from "./pages/Decode";
-
-function Placeholder({ title }) {
-  return <h1>{title} (coming next)</h1>;
-}
+import Notebook from "./pages/Notebook";
 
 export default function App() {
   return (
@@ -15,7 +12,7 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route element={<ProtectedRoute />}>
         <Route path="/decode" element={<Decode />} />
-        <Route path="/notebook" element={<Placeholder title="Notebook" />} />
+        <Route path="/notebook" element={<Notebook />} />
       </Route>
       <Route path="*" element={<Navigate to="/decode" replace />} />
     </Routes>
