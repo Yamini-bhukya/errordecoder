@@ -9,8 +9,15 @@ app.use(cors());
 app.use(express.json());
 app.use("/api/auth", require("./routes/authRoutes"));
 
+
+
 app.get("/", (req, res) => {
   res.json({ message: "ErrorDecoder API is running" });
+});
+
+app.use((err, req, res, next) => {
+  console.error(err.message);
+  res.status(500).json({ message: "Something went wrong on the server." });
 });
 
 const PORT = process.env.PORT || 5000;
